@@ -21,6 +21,16 @@ declare_id!("4kCE2755q2W1XbGahQrw4ZS2guHBnajFq7UdJc7sjTdW");
 
 
 
+#[cfg(not(feature = "no-entrypoint"))]
+solana_security_txt::security_txt! {
+    name: "MoreThanBlocks",
+    project_url: "https://morethanblocks.com",
+    contacts: "email:hello@morethanblocks.com,link:https://morethanblocks.com/security",
+    policy: "https://morethanblocks.com/security",
+    preferred_languages: "en",
+    source_code: "https://github.com/morethanblocks/contracts-solana"
+}
+
 #[program]
 pub mod morethanblocks {
     use super::*;
