@@ -10,6 +10,8 @@ pub struct AdminSetConfigManager<'info> {
         owner = crate::id(),
         seeds = [b"vault"],
         bump,
+
+        has_one = authority,
     )]
     pub program_vault: Account<'info, AdminVault>,
 
@@ -40,12 +42,6 @@ pub fn admin_set_config_manager_impl(
 ) -> Result<()> {
     if new_config_manager == Pubkey::default() {
         return Err(ProgramError::InvalidArgument.into());
-    }
-
-    let is_owner = ctx.accounts.authority.key == &ctx.accounts.program_vault.authority;
-    let is_config_manager = ctx.accounts.authority.key == &ctx.accounts.boxes_instant_config.authority;
-    if !is_owner && !is_config_manager {
-        return Err(ProgramError::IncorrectAuthority.into());
     }
 
     ctx.accounts.boxes_instant_config.authority = new_config_manager;

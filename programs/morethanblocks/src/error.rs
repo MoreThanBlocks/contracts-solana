@@ -68,10 +68,8 @@ pub enum Error {
     AdminFinalizeCompetition_AlreadyFinalized,
 
     // admin_refund_competition
-    #[msg("Only tickets-based competitions can be refunded.")]
-    AdminRefundCompetition_NotTicketsBased,
-    #[msg("Can't refund — competition already finalized.")]
-    AdminRefundCompetition_AlreadyFinalized,
+    #[msg("Competition for refund has unexpected status.")]
+    AdminRefundCompetition_InvalidStatus,
     #[msg("Provided param refund_count is not valid.")]
     AdminRefundCompetition_InvalidRefundCount,
     #[msg("Provided buyer account doesn't match actual buyer account.")]

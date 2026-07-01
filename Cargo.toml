@@ -4,6 +4,9 @@ members = [
 ]
 resolver = "2"
 
+[workspace.metadata.cli]
+solana = "4.0.2"
+
 [profile.release]
 opt-level = "z"
 overflow-checks = true

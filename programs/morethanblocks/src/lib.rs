@@ -90,12 +90,19 @@ pub mod morethanblocks {
         admin_finalize_competition_impl(ctx, competition_index, force)
     }
 
-    pub fn admin_refund_competition<'info>(
-        ctx: Context<'_, '_, 'info, 'info, AdminRefundCompetition<'info>>,
+    pub fn admin_refund_competition(
+        ctx: Context<AdminRefundCompetition>,
+        competition_index: u32,
+    ) -> Result<()> {
+        admin_refund_competition_impl(ctx, competition_index)
+    }
+
+    pub fn admin_refund_competition_batched<'info>(
+        ctx: Context<'_, '_, 'info, 'info, AdminRefundCompetitionBatched<'info>>,
         competition_index: u32,
         expected_refund_count: u32,
     ) -> Result<()> {
-        admin_refund_competition_impl(ctx, competition_index, expected_refund_count)
+        admin_refund_competition_batched_impl(ctx, competition_index, expected_refund_count)
     }
 
     ////// Admin
@@ -113,6 +120,13 @@ pub mod morethanblocks {
         new_config_manager: Pubkey,
     ) -> Result<()> {
         admin_set_config_manager_impl(ctx, new_config_manager)
+    }
+
+    pub fn admin_set_backend_pubkey(
+        ctx: Context<AdminSetBackendPubkey>,
+        new_backend_pubkey: [u8; 32],
+    ) -> Result<()> {
+        admin_set_backend_pubkey_impl(ctx, new_backend_pubkey)
     }
 
     pub fn admin_set_owner(
